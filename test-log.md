@@ -1,5 +1,5 @@
 
-## Run 2026-12-18 15:46 | model `openai/gpt-oss-120b` | prompt `v1`
+## Run 2026-12-24 19:46 | model `openai/gpt-oss-120b` | prompt `v1`
 
 | Test | Result | Note |
 |---|---|---|
@@ -13,6 +13,6 @@
 | T8 SMS over 160 chars rejected | PASS | rejected |
 | T9 false-urgency SMS rejected | PASS | rejected |
 | T10 live AI: all 4 segments give valid persona/offers/SMS | PASS | 4/4 valid |
-| T11 live AI: small segment (At Risk) valid output | PASS | sms 121 chars, 2 offers |
+| T11 live AI: small segment (At Risk) valid output | PASS | sms 102 chars, 2 offers |
 
 **11 pass, 0 fail, 0 skipped**

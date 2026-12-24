@@ -1,6 +1,17 @@
 # Customer Segment Persona Builder (AI-58)
 
+**Name:** Magesh.K  
+**Course:** Advance Java and Data Structures    
 **Live app:** [https://customer-segment-persona-builder-placement-training-project.streamlit.app/](https://customer-segment-persona-builder-placement-training-project.streamlit.app/)
+
+## Skills learned
+- Customer segmentation with RFM scoring in **pandas** (quintiles, fixed segment rules, edge cases)
+- Building a web app with **Streamlit** (sidebar controls, charts, persona cards, session state)
+- Using an LLM through the **Groq API** with JSON output, validation, retries and error handling
+- **Prompt engineering**: writing 5 prompt templates, improving them, and scoring before vs after
+- **Responsible AI**: aggregate-only prompts, privacy guard, no stereotypes, no false urgency
+- **Testing** (11 automated tests + a prompt scoring lab), **Git/GitHub** and **deployment** on Streamlit Community Cloud
+- **Working with AI tools**: AI-assisted coding and debugging, plus productivity writing (see links below)
 
 ## Problem & dataset
 Marketers need to turn raw purchase summaries into actionable customer groups. The app segments customers with RFM
@@ -18,8 +29,6 @@ Columns: customer_id, city_tier, last_purchase_date, orders_12m, spend_12m (INR)
 
 **Model:** `openai/gpt-oss-120b` via Groq (configurable with `GROQ_MODEL`).
 
-**Prompts:** all in `prompts/` (`system_prompt_v1.txt`, `system_prompt_v2.txt`). Every prompt sent is logged to `logs/prompts_log.jsonl`.
-
 ## Aggregates-only proof
 - `core.build_prompt` receives only the segment statistics row, never customer rows.
 - `core.privacy_guard` blocks any prompt containing a customer id or `customer_id`.
@@ -36,6 +45,24 @@ Top category: Books
 Share in Tier-1 cities: 44.0%
 Note: this is a small segment, so keep claims cautious and general.
 ```
+
+## Prompt templates: 5 prompts, before vs after, scored
+Five prompt templates live in `prompts/lab/` as `*_v1.txt` (before, vague) and `*_v2.txt` (after, specific).
+`python tests/prompt_lab.py` runs every prompt on all 4 segments and scores each output with 4 automatic checks
+(length limits, required details, no stereotypes, no urgency). 16 points per prompt version. Full details and sample outputs: [prompt-scores.md](prompt-scores.md).
+
+<!-- SCORES-START -->
+| Prompt | Before (v1) | After (v2) | Change |
+|---|---|---|---|
+| Persona | 9/16 | 16/16 | +7 |
+| Campaign offers | 7/16 | 13/16 | +6 |
+| Promotional SMS | 13/16 | 16/16 | +3 |
+| Manager insight | 12/16 | 16/16 | +4 |
+| Email subject + preview | 4/16 | 16/16 | +12 |
+| **Total** | **45/80 (56%)** | **77/80 (96%)** | **+32** |
+<!-- SCORES-END -->
+Scores come from one run per version at temperature 0.4. The improved prompts raised the total from 56% to 96%;
+campaign offers improved least (13/16), so that prompt still has room to improve.
 
 ## Tests
 Run `python tests/run_tests.py`. Results are appended to `test-log.md`.
@@ -55,7 +82,11 @@ Re-ran the full test suite with `PROMPT_VERSION=v2`.
 Result: no change in pass/fail (11/11 before and after), because v1 already produced valid output.
 The change made the At Risk SMS shorter: 121 characters (v1) vs 95 characters (v2).
 This is one run per version at temperature 0.4, so it suggests the change works but does not prove it.
-Both versions stayed within the 160-character limit.
+
+## More work
+- [AI coding: code, bugs found and fixed](AI_CODING.md)
+- [Productivity samples: summary, email, slide outline](PRODUCTIVITY.md)
+- [Reflection](REFLECTION.md)
 
 ## Responsible AI checks
 - Prompt forbids stereotypes (gender, religion, region); personas are built from behaviour only.

@@ -47,6 +47,7 @@ Note: this is a small segment, so keep claims cautious and general.
 ```
 
 ## Prompt templates: 5 prompts, before vs after, scored
+**All 5 prompts, before and after, with scores: see [PROMPTS.md](PROMPTS.md).**
 Five prompt templates live in `prompts/lab/` as `*_v1.txt` (before, vague) and `*_v2.txt` (after, specific).
 `python tests/prompt_lab.py` runs every prompt on all 4 segments and scores each output with 4 automatic checks
 (length limits, required details, no stereotypes, no urgency). 16 points per prompt version. Full details and sample outputs: [prompt-scores.md](prompt-scores.md).

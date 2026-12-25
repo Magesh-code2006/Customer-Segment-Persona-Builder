@@ -1,0 +1,1 @@
+Write a 2-sentence insight for a marketing manager. Sentence 1: state the segment size (number of customers) and what defines their behaviour. Sentence 2: recommend one action. Under 50 words in total and mention the top category. Plain text only.

@@ -1,0 +1,1 @@
+Suggest exactly 2 campaign offers for this customer segment, one per line, numbered 1. and 2. Each offer must be under 25 words, tied to the segment's behaviour and top category, with no urgency or pressure wording. Plain text only, no heading.

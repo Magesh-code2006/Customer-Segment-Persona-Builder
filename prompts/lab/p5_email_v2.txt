@@ -1,0 +1,4 @@
+Write an email subject line and preview text for this segment. Use exactly this format:
+Subject: <max 50 characters>
+Preview: <max 90 characters>
+No ALL-CAPS words and no urgency or pressure wording. Plain text only.
